@@ -1,0 +1,25 @@
+<article class="mb-4">
+  <ul class="text-dark small mb-2 ps-3">
+    <li><strong>Место:</strong> {{ post.location }}</li>
+    <li><strong>Дата:</strong> {{ post.date|date:"j E Y года" }}</li>
+    <li><strong>Категория:</strong> 
+      <a href="{% url 'blog:category_posts' post.category %}" class="text-decoration-underline">
+        {{ post.category }}
+      </a>
+    </li>
+  </ul>
+
+
+  {% if request.resolver_match.view_name == 'blog:index' or request.resolver_match.view_name == 'blog:category_posts' %}
+    <div class="mb-2">
+      {{ post.text|linebreaks|truncatewords:10 }}
+    </div>
+    <a href="{% url 'blog:post_detail' post.id %}" class="text-primary text-decoration-underline small">
+      Читать полный текст
+    </a>
+  {% else %}
+    <div class="mb-2">
+      {{ post.text|linebreaks }}
+    </div>
+  {% endif %}
+</article>

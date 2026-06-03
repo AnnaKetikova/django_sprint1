@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Лента публикаций
+{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Лента публикаций</h1>
+  <hr>
+  
+  {% for post in posts %}
+    {% include 'blog/includes/post_card.html' %}
+    {% if not forloop.last %}<hr>{% endif %}
+  {% empty %}
+    <p>Записей пока нет.</p>
+  {% endfor %}
+{% endblock %}

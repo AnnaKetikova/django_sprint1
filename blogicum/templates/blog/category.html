@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Публикации в категории — {{ category_slug }}
+{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Публикации в категории — {{ category_slug }}</h1>
+  <hr>
+  
+  {% for post in posts %}
+    {% include 'blog/includes/post_card.html' %}
+    {% if not forloop.last %}<hr>{% endif %}
+  {% empty %}
+    <p>В этой категории пока нет записей.</p>
+  {% endfor %}
+{% endblock %}
